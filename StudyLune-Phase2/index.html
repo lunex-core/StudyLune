@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211311">
+  <title>StudyLune — The Scholar's Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="StudyLune home">
+        <span class="brand-mark">✦</span>
+        <span><strong>StudyLune</strong><small>THE SCHOLAR'S SANCTUARY</small></span>
+      </a>
+      <div class="side-label">YOUR SPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-page="timetable"><span>▦</span> My Timetable</button>
+        <button class="nav-item" data-page="subjects"><span>▤</span> Subject Library</button>
+        <button class="nav-item" data-page="focus"><span>◷</span> Focus Room</button>
+        <button class="nav-item" data-page="exams"><span>♜</span> Exam Hub</button>
+        <button class="nav-item" data-page="progress"><span>↗</span> My Progress</button>
+        <button class="nav-item" data-page="journal"><span>✎</span> Study Journal</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-ornament">❧</span>
+        <p>“A little progress<br>each day adds up<br>to great results.”</p>
+        <small>— YOUR FUTURE SELF</small>
+      </div>
+      <button class="nav-item settings-link" data-page="settings"><span>⚙</span> Settings</button>
+      <div class="sidebar-footer"><span class="status-dot"></span> Your quiet corner of the world</div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">STUDY SPACE <span>/</span> <b id="crumb">DASHBOARD</b></div>
+        <div class="top-actions">
+          <label class="search"><span>⌕</span><input type="search" placeholder="Search your study space…" aria-label="Search"></label>
+          <button class="icon-button" title="Notifications" aria-label="Notifications">♧</button>
+          <div class="avatar" aria-label="Your profile">S</div>
+        </div>
+      </header>
+
+      <section class="page-view active" id="page-dashboard">
+        <div class="welcome-banner">
+          <div class="banner-content">
+            <span class="eyebrow">SATURDAY, NOVEMBER 28, 2026</span>
+            <h1>Welcome back,<br><em>dear scholar.</em></h1>
+            <p>Your next chapter begins with the page you open today.</p>
+            <button class="primary-button" data-go="subjects">Enter your library <span>↗</span></button>
+          </div>
+          <div class="banner-art" aria-hidden="true">
+            <div class="moon">☾</div><div class="book-stack">▰<br>▰<br>▰</div><div class="sparkle">✧</div>
+          </div>
+          <div class="banner-caption">AD ASTRA PER ASPERA</div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">A GENTLE PLAN, A STEADY MIND</span><h2>Your overview</h2></div>
+          <span class="date-chip">✦ Saturday · 28 Nov</span>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Study streak</span><span class="stat-icon">♨</span></div><strong>— <small>days</small></strong><p>Your first page is waiting.</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Focus time</span><span class="stat-icon">◷</span></div><strong>0 <small>hrs</small></strong><p>Every minute counts.</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon">✓</span></div><strong>0 <small>of 0</small></strong><p>Small wins matter.</p></article>
+          <article class="stat-card"><div class="stat-top"><span>Subjects</span><span class="stat-icon">▤</span></div><strong>0 <small>added</small></strong><p>Build your study library.</p></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel goals-panel">
+            <div class="panel-heading"><div><span class="eyebrow">BEGIN WITH INTENTION</span><h3>Today's study goals</h3></div><span class="panel-symbol">✧</span></div>
+            <div class="empty-state"><span class="empty-icon">✎</span><strong>Your goals will live here.</strong><p>In the next phase, you'll be able to add tasks, set priorities and check them off as you go.</p><button class="text-button" data-go="journal">Visit study journal ↗</button></div>
+          </article>
+          <article class="panel focus-panel">
+            <div class="panel-heading"><div><span class="eyebrow">MAKE ROOM TO THINK</span><h3>Focus room</h3></div><span class="panel-symbol">◷</span></div>
+            <div class="focus-preview"><div class="timer-ring"><span>25:00</span><small>FOCUS SESSION</small></div><p>A quiet session can change your day.</p><button class="outline-button" data-go="focus">Open focus room</button></div>
+          </article>
+        </div>
+        <div class="quote-strip"><span>❝</span> The secret of getting ahead is getting started. <span>— Mark Twain</span></div>
+      </section>
+
+      <section class="page-view" id="page-timetable">
+        <div class="page-intro"><span class="eyebrow">MAKE TIME FOR WHAT MATTERS</span><h1>My <em>timetable</em></h1><p>A clear plan leaves more room for a peaceful mind.</p></div>
+        <div class="panel placeholder-panel"><span class="large-symbol">▦</span><h2>Your week, thoughtfully arranged.</h2><p>The timetable builder is planned for a later phase. You'll be able to add classes, study blocks, breaks and recurring routines.</p></div>
+      </section>
+      <section class="page-view" id="page-subjects">
+        <div class="page-intro"><span class="eyebrow">EVERY SUBJECT HAS A STORY</span><h1>Subject <em>library</em></h1><p>Gather your courses, units, chapters and notes in one place.</p></div>
+        <div class="library-cards"><article class="subject-placeholder"> <span>01</span><h3>Database Management</h3><p>DBMS · Add your units soon</p></article><article class="subject-placeholder"><span>02</span><h3>Software Engineering</h3><p>SE · Add your units soon</p></article><article class="subject-placeholder"><span>03</span><h3>Scripting Language</h3><p>SL · Add your units soon</p></article><article class="subject-placeholder"><span>04</span><h3>Microprocessor</h3><p>CACS155 · Add your units soon</p></article></div>
+        <p class="hint">These are starter subject placeholders. Phase 3 will make them editable.</p>
+      </section>
+      <section class="page-view" id="page-focus">
+        <div class="page-intro"><span class="eyebrow">ONE THING AT A TIME</span><h1>The <em>focus room</em></h1><p>Step away from the noise. Give one task your full attention.</p></div>
+        <div class="panel placeholder-panel"><span class="large-symbol">◷</span><h2>Find your rhythm.</h2><p>A functional Pomodoro timer, session history and break settings are coming in Phase 5.</p></div>
+      </section>
+      <section class="page-view" id="page-exams">
+        <div class="page-intro"><span class="eyebrow">PREPARE WITH PURPOSE</span><h1>Exam <em>hub</em></h1><p>Bring your revision plan, practice and exam dates together.</p></div>
+        <div class="panel placeholder-panel"><span class="large-symbol">♜</span><h2>Your preparation headquarters.</h2><p>Exam countdowns, past questions, quizzes and revision tracking are planned for Phase 4.</p></div>
+      </section>
+      <section class="page-view" id="page-progress">
+        <div class="page-intro"><span class="eyebrow">NOTICE HOW FAR YOU'VE COME</span><h1>My <em>progress</em></h1><p>Progress is more than a number. It is proof that you kept showing up.</p></div>
+        <div class="panel placeholder-panel"><span class="large-symbol">↗</span><h2>Your progress will tell your story.</h2><p>Study hours, completion charts, streaks and weekly reflections will arrive in Phase 5.</p></div>
+      </section>
+      <section class="page-view" id="page-journal">
+        <div class="page-intro"><span class="eyebrow">A PLACE TO THINK ON PAPER</span><h1>Study <em>journal</em></h1><p>Leave a note for the scholar you'll be tomorrow.</p></div>
+        <div class="panel placeholder-panel"><span class="large-symbol">✎</span><h2>Make space for reflection.</h2><p>Daily entries, study reflections and a personal archive are planned for a later phase.</p></div>
+      </section>
+      <section class="page-view" id="page-settings">
+        <div class="page-intro"><span class="eyebrow">MAKE THIS SPACE YOURS</span><h1>Your <em>settings</em></h1><p>StudyLune will grow with your preferences.</p></div>
+        <div class="theme-studio">
+          <div class="studio-heading"><div><span class="eyebrow">PHASE 2 · PERSONALIZE YOUR SANCTUARY</span><h2>Theme <em>Studio</em></h2><p>Change the atmosphere, keep your study journey. Your preferences are saved on this device.</p></div><button class="outline-button" id="resetTheme">↺ Reset defaults</button></div>
+          <div class="studio-layout">
+            <div class="studio-main">
+              <section class="studio-section"><div class="studio-section-title"><div><span class="eyebrow">SIX CURATED WORLDS</span><h3>Choose your atmosphere</h3></div><span class="studio-count">06 THEMES</span></div>
+                <div class="theme-grid" id="themeGrid">
+                  <button class="theme-card selected" data-theme-choice="dark" style="--swatch1:#291714;--swatch2:#8b3e48;--swatch3:#c6a16f"><span class="theme-art dark-art">☾<i>✦</i></span><b>Dark Academia</b><small>Burgundy · Espresso · Gold</small></button>
+                  <button class="theme-card" data-theme-choice="dreamy" style="--swatch1:#eee5fa;--swatch2:#d8b9d6;--swatch3:#a99bd7"><span class="theme-art dreamy-art">☁<i>✧</i></span><b>Dreamy Academia</b><small>Lavender · Blush · Ivory</small></button>
+                  <button class="theme-card" data-theme-choice="coquette" style="--swatch1:#f8e5e9;--swatch2:#d99eae;--swatch3:#b8798d"><span class="theme-art coquette-art">୨୧<i>♡</i></span><b>Coquette</b><small>Rose · Cream · Pearl</small></button>
+                  <button class="theme-card" data-theme-choice="minimal" style="--swatch1:#f0ece2;--swatch2:#c9bda8;--swatch3:#6c655c"><span class="theme-art minimal-art">▤<i>✧</i></span><b>Minimal Academia</b><small>Ivory · Beige · Charcoal</small></button>
+                  <button class="theme-card" data-theme-choice="forest" style="--swatch1:#14251e;--swatch2:#526e50;--swatch3:#c2a56b"><span class="theme-art forest-art">❧<i>✦</i></span><b>Enchanted Forest</b><small>Forest · Moss · Gold</small></button>
+                  <button class="theme-card" data-theme-choice="celestial" style="--swatch1:#111b36;--swatch2:#55558a;--swatch3:#b9b9df"><span class="theme-art celestial-art">☾<i>✧</i></span><b>Celestial Night</b><small>Midnight · Silver · Violet</small></button>
+                </div>
+              </section>
+              <section class="studio-section"><div class="studio-section-title"><div><span class="eyebrow">MAKE IT YOURS</span><h3>Fine-tune your space</h3></div></div>
+                <div class="custom-grid">
+                  <label class="setting-control">Background color <input type="color" id="bgColor" value="#160e0d"></label>
+                  <label class="setting-control">Accent color <input type="color" id="accentColor" value="#c7a17d"></label>
+                  <label class="setting-control">Text color <input type="color" id="textColor" value="#f0e4d8"></label>
+                  <label class="setting-control">Typography<select id="fontChoice"><option value="classic">Classic serif + sans</option><option value="modern">Modern sans-serif</option><option value="literary">Literary serif</option><option value="soft">Soft rounded</option></select></label>
+                  <label class="setting-control">Sidebar icon style<select id="iconChoice"><option value="ornate">Ornate symbols</option><option value="simple">Simple symbols</option><option value="minimal">Minimal dots</option></select></label>
+                  <label class="setting-control">Background atmosphere<select id="textureChoice"><option value="glow">Soft glow</option><option value="stars">Celestial specks</option><option value="paper">Paper grain</option><option value="plain">Plain</option></select></label>
+                  <label class="setting-control">Page spacing<select id="spacingChoice"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+                  <label class="setting-control">Decoration<select id="decorationChoice"><option value="on">Show decorative details</option><option value="off">Keep it minimal</option></select></label>
+                </div>
+              </section>
+              <section class="studio-section preset-section"><div class="studio-section-title"><div><span class="eyebrow">YOUR PERSONAL COLLECTION</span><h3>Saved presets</h3></div><button class="primary-button" id="savePreset">＋ Save current look</button></div><div id="presetList" class="preset-list"><p class="preset-empty">Your custom themes will appear here.</p></div></section>
+            </div>
+            <aside class="live-preview"><div class="preview-top"><span class="eyebrow">LIVE PREVIEW</span><span class="live-dot">● LIVE</span></div><div class="preview-window"><div class="preview-sidebar"><span>✦</span><b>StudyLune</b><small>YOUR SANCTUARY</small><hr><i>⌂　Dashboard</i><i>▦　Timetable</i><i>▤　Library</i><i>◷　Focus room</i><i>✎　Journal</i></div><div class="preview-content"><small>YOUR STUDY SPACE</small><h4>Welcome back,<br><em>dear scholar.</em></h4><p>A little progress, each day.</p><div class="preview-mini-card"><span>✧ TODAY'S INTENTION</span><b>Make room to grow.</b></div><div class="preview-swatches"><i></i><i></i><i></i></div></div></div><p class="preview-note">Changes appear instantly. Your dashboard, pages and navigation follow your selected style.</p></aside>
+          </div>
+        </div>
+      </section>
+      <footer class="main-footer">STUDYLUNE <span>✦</span> LEARN AT YOUR OWN PACE</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
