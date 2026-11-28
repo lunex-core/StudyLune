@@ -113,7 +113,37 @@
       </section>
       <section class="page-view" id="page-settings">
         <div class="page-intro"><span class="eyebrow">MAKE THIS SPACE YOURS</span><h1>Your <em>settings</em></h1><p>StudyLune will grow with your preferences.</p></div>
-        <div class="panel placeholder-panel"><span class="large-symbol">⚙</span><h2>Your personal study space.</h2><p>Theme Studio, fonts, colors, icons, backgrounds and saved presets are planned for Phase 2.</p></div>
+        <div class="theme-studio">
+          <div class="studio-heading"><div><span class="eyebrow">PHASE 2 · PERSONALIZE YOUR SANCTUARY</span><h2>Theme <em>Studio</em></h2><p>Change the atmosphere, keep your study journey. Your preferences are saved on this device.</p></div><button class="outline-button" id="resetTheme">↺ Reset defaults</button></div>
+          <div class="studio-layout">
+            <div class="studio-main">
+              <section class="studio-section"><div class="studio-section-title"><div><span class="eyebrow">SIX CURATED WORLDS</span><h3>Choose your atmosphere</h3></div><span class="studio-count">06 THEMES</span></div>
+                <div class="theme-grid" id="themeGrid">
+                  <button class="theme-card selected" data-theme-choice="dark" style="--swatch1:#291714;--swatch2:#8b3e48;--swatch3:#c6a16f"><span class="theme-art dark-art">☾<i>✦</i></span><b>Dark Academia</b><small>Burgundy · Espresso · Gold</small></button>
+                  <button class="theme-card" data-theme-choice="dreamy" style="--swatch1:#eee5fa;--swatch2:#d8b9d6;--swatch3:#a99bd7"><span class="theme-art dreamy-art">☁<i>✧</i></span><b>Dreamy Academia</b><small>Lavender · Blush · Ivory</small></button>
+                  <button class="theme-card" data-theme-choice="coquette" style="--swatch1:#f8e5e9;--swatch2:#d99eae;--swatch3:#b8798d"><span class="theme-art coquette-art">୨୧<i>♡</i></span><b>Coquette</b><small>Rose · Cream · Pearl</small></button>
+                  <button class="theme-card" data-theme-choice="minimal" style="--swatch1:#f0ece2;--swatch2:#c9bda8;--swatch3:#6c655c"><span class="theme-art minimal-art">▤<i>✧</i></span><b>Minimal Academia</b><small>Ivory · Beige · Charcoal</small></button>
+                  <button class="theme-card" data-theme-choice="forest" style="--swatch1:#14251e;--swatch2:#526e50;--swatch3:#c2a56b"><span class="theme-art forest-art">❧<i>✦</i></span><b>Enchanted Forest</b><small>Forest · Moss · Gold</small></button>
+                  <button class="theme-card" data-theme-choice="celestial" style="--swatch1:#111b36;--swatch2:#55558a;--swatch3:#b9b9df"><span class="theme-art celestial-art">☾<i>✧</i></span><b>Celestial Night</b><small>Midnight · Silver · Violet</small></button>
+                </div>
+              </section>
+              <section class="studio-section"><div class="studio-section-title"><div><span class="eyebrow">MAKE IT YOURS</span><h3>Fine-tune your space</h3></div></div>
+                <div class="custom-grid">
+                  <label class="setting-control">Background color <input type="color" id="bgColor" value="#160e0d"></label>
+                  <label class="setting-control">Accent color <input type="color" id="accentColor" value="#c7a17d"></label>
+                  <label class="setting-control">Text color <input type="color" id="textColor" value="#f0e4d8"></label>
+                  <label class="setting-control">Typography<select id="fontChoice"><option value="classic">Classic serif + sans</option><option value="modern">Modern sans-serif</option><option value="literary">Literary serif</option><option value="soft">Soft rounded</option></select></label>
+                  <label class="setting-control">Sidebar icon style<select id="iconChoice"><option value="ornate">Ornate symbols</option><option value="simple">Simple symbols</option><option value="minimal">Minimal dots</option></select></label>
+                  <label class="setting-control">Background atmosphere<select id="textureChoice"><option value="glow">Soft glow</option><option value="stars">Celestial specks</option><option value="paper">Paper grain</option><option value="plain">Plain</option></select></label>
+                  <label class="setting-control">Page spacing<select id="spacingChoice"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></label>
+                  <label class="setting-control">Decoration<select id="decorationChoice"><option value="on">Show decorative details</option><option value="off">Keep it minimal</option></select></label>
+                </div>
+              </section>
+              <section class="studio-section preset-section"><div class="studio-section-title"><div><span class="eyebrow">YOUR PERSONAL COLLECTION</span><h3>Saved presets</h3></div><button class="primary-button" id="savePreset">＋ Save current look</button></div><div id="presetList" class="preset-list"><p class="preset-empty">Your custom themes will appear here.</p></div></section>
+            </div>
+            <aside class="live-preview"><div class="preview-top"><span class="eyebrow">LIVE PREVIEW</span><span class="live-dot">● LIVE</span></div><div class="preview-window"><div class="preview-sidebar"><span>✦</span><b>StudyLune</b><small>YOUR SANCTUARY</small><hr><i>⌂　Dashboard</i><i>▦　Timetable</i><i>▤　Library</i><i>◷　Focus room</i><i>✎　Journal</i></div><div class="preview-content"><small>YOUR STUDY SPACE</small><h4>Welcome back,<br><em>dear scholar.</em></h4><p>A little progress, each day.</p><div class="preview-mini-card"><span>✧ TODAY'S INTENTION</span><b>Make room to grow.</b></div><div class="preview-swatches"><i></i><i></i><i></i></div></div></div><p class="preview-note">Changes appear instantly. Your dashboard, pages and navigation follow your selected style.</p></aside>
+          </div>
+        </div>
       </section>
       <footer class="main-footer">STUDYLUNE <span>✦</span> LEARN AT YOUR OWN PACE</footer>
     </main>
