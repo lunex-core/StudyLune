@@ -1,22 +1,20 @@
 # StudyLune — Phase 2: Theme Studio
 
-A continuation of the original StudyLune Phase 1 website foundation.
+A responsive, static HTML/CSS/JavaScript study-space foundation with a working Theme Studio.
 
 ## Run locally
-1. Extract this ZIP.
-2. Open the extracted folder in VS Code.
-3. Open `index.html` in a browser, or use the VS Code Live Server extension.
+Open `index.html` in a browser, or use VS Code Live Server. No build tools are required.
 
-## Publish to GitHub Pages
-For the repository `lunex-core/StudyLune`, upload **the four files inside this folder** (`index.html`, `styles.css`, `app.js`, `README.md`) directly to the repository root. Do not upload the containing folder itself. Keep GitHub Pages set to `main` and `/(root)`.
+## Deploy to GitHub Pages
+Upload the **contents** of this folder (`index.html`, `styles.css`, `app.js`, and `assets/`) to the root of your `StudyLune` repository. In Settings → Pages choose Deploy from a branch, `main`, `/(root)`.
 
 ## Phase 2 features
-- Six built-in themes: Dark Academia, Dreamy Academia, Coquette, Minimal Academia, Enchanted Forest, Celestial Night.
-- Live theme preview and instant theme switching.
-- Custom background, accent and text colors.
-- Font, sidebar icon, background atmosphere, spacing and decoration controls.
-- Save, apply, rename, duplicate and delete custom presets.
-- Reset appearance to Dark Academia defaults.
-- Appearance preferences and custom presets are saved in this browser using localStorage. Changing themes does not clear other browser-stored study data.
+- Six selectable themes with matching artwork backgrounds
+- Live accent, background and text color controls
+- Font selector, sidebar style, decorations and background toggle
+- Save, apply, rename, duplicate and delete custom theme presets
+- Theme and custom preset preferences persist in this browser via localStorage
+- Existing navigation and Phase 1 pages retained
 
-This is a static HTML/CSS/JavaScript website and can be hosted on GitHub Pages.
+## Notes
+Theme preferences are stored locally in the browser, not synced between devices. The original timetable, subject, focus, exam, progress and journal sections remain Phase 1 foundations/placeholders for future functional phases.

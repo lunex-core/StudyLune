@@ -21,97 +21,58 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") sidebar.classList.remove("open");
 });
 
-// StudyLune Phase 2 — persistent Theme Studio
+
+// PHASE 2 — Theme Studio
 const themePresets = {
-  dark: { bg:'#160e0d', accent:'#c7a17d', text:'#f0e4d8' },
-  dreamy: { bg:'#f1ebf7', accent:'#8e79b5', text:'#40364d' },
-  coquette: { bg:'#f8edf0', accent:'#b8798d', text:'#503b43' },
-  minimal: { bg:'#eeeae1', accent:'#82745f', text:'#38352f' },
-  forest: { bg:'#101c17', accent:'#b9a16a', text:'#e5eadc' },
-  celestial: { bg:'#0e1428', accent:'#b1b4df', text:'#e8e9f7' }
+  'dark-academia': {bg:'#160e0d',surface:'#211513',surface2:'#2b1b18',line:'#65463a',gold:'#c7a17d',goldSoft:'#e0c3a8',text:'#f0e4d8',muted:'#b49b8b',font:'Cormorant Garamond'},
+  'dreamy-academia': {bg:'#f0eaf4',surface:'#fff9fc',surface2:'#e8dced',line:'#d4bfdc',gold:'#9273a7',goldSoft:'#705681',text:'#46384d',muted:'#88758f',font:'Cormorant Garamond'},
+  'coquette': {bg:'#f8edf0',surface:'#fff8f8',surface2:'#f1dfe4',line:'#e4c4ce',gold:'#b77e91',goldSoft:'#986477',text:'#573f49',muted:'#9c7f89',font:'Cormorant Garamond'},
+  'minimal-academia': {bg:'#eee9df',surface:'#faf7f0',surface2:'#e6dfd2',line:'#d0c5b5',gold:'#88745d',goldSoft:'#655442',text:'#39352f',muted:'#83796b',font:'Georgia'},
+  'enchanted-forest': {bg:'#101b16',surface:'#19271f',surface2:'#24372b',line:'#45614c',gold:'#c1a66b',goldSoft:'#dfc991',text:'#e7eadc',muted:'#a2b09b',font:'Cormorant Garamond'},
+  'celestial-night': {bg:'#101426',surface:'#191f36',surface2:'#252d4a',line:'#465078',gold:'#b7b4e0',goldSoft:'#ded9f4',text:'#e9e8f6',muted:'#a6a8c7',font:'Cormorant Garamond'}
 };
-const themeNames = {dark:'Dark Academia',dreamy:'Dreamy Academia',coquette:'Coquette',minimal:'Minimal Academia',forest:'Enchanted Forest',celestial:'Celestial Night'};
-const defaultIcons = [...document.querySelectorAll('.nav-item[data-page] span')].map(el => el.textContent);
-const iconSets = {
-  ornate:['⌂','▦','▤','◷','♜','↗','✎','⚙'],
-  simple:['⌂','▦','▣','◷','◇','↗','✎','⚙'],
-  minimal:['•','•','•','•','•','•','•','•']
-};
+const themeNames = Object.keys(themePresets);
 const $ = id => document.getElementById(id);
-const settingsControls = ['bgColor','accentColor','textColor','fontChoice','iconChoice','textureChoice','spacingChoice','decorationChoice'];
-let customPresets = [];
-let currentTheme = 'dark';
-let currentSettings = { ...themePresets.dark, font:'classic', icons:'ornate', texture:'glow', spacing:'comfortable', decorations:'on' };
-
-function setThemeVars(settings) {
-  const root = document.body;
-  root.style.setProperty('--bg', settings.bg);
-  root.style.setProperty('--gold', settings.accent);
-  root.style.setProperty('--gold-soft', settings.accent);
-  root.style.setProperty('--text', settings.text);
-  const preview = document.querySelector('.preview-window');
-  if (preview) {
-    preview.style.setProperty('--preview-bg', settings.bg);
-    preview.style.setProperty('--preview-accent', settings.accent);
-    preview.style.setProperty('--preview-text', settings.text);
-  }
+let currentTheme = 'dark-academia';
+let customPresets = JSON.parse(localStorage.getItem('studylune-custom-themes') || '[]');
+function applyTheme(name, custom = null) {
+  const preset = custom || themePresets[name] || themePresets['dark-academia'];
+  currentTheme = name;
+  document.body.dataset.theme = themeNames.includes(name) ? name : 'dark-academia';
+  const root = document.documentElement;
+  root.style.setProperty('--bg', preset.bg); root.style.setProperty('--surface', preset.surface); root.style.setProperty('--surface2', preset.surface2);
+  root.style.setProperty('--line', preset.line); root.style.setProperty('--gold', preset.gold); root.style.setProperty('--gold-soft', preset.goldSoft || preset.gold);
+  root.style.setProperty('--text', preset.text); root.style.setProperty('--muted', preset.muted); root.style.setProperty('--accent', preset.accent || preset.gold);
+  root.style.setProperty('--font-display', `"${preset.font || 'Cormorant Garamond'}",serif`);
+  if (preset.background === 'none') document.body.dataset.background = 'none'; else document.body.dataset.background = 'theme';
+  document.body.classList.toggle('no-ornaments', preset.decorations === 'off');
+  document.querySelector('.sidebar')?.classList.remove('compact','glass');
+  if (preset.sidebar === 'compact') document.querySelector('.sidebar')?.classList.add('compact');
+  if (preset.sidebar === 'glass') document.querySelector('.sidebar')?.classList.add('glass');
+  $('accentColor').value = preset.gold; $('backgroundColor').value = preset.bg; $('textColor').value = preset.text;
+  $('fontChoice').value = preset.font || 'Cormorant Garamond'; $('sidebarStyle').value = preset.sidebar || 'solid';
+  $('decorChoice').value = preset.decorations || 'on'; $('backgroundChoice').value = preset.background || 'theme';
+  document.querySelectorAll('.theme-card').forEach(card => card.classList.toggle('selected', card.dataset.theme === name));
+  localStorage.setItem('studylune-theme-settings', JSON.stringify({name,preset}));
 }
-function applySettings(settings, theme = currentTheme) {
-  currentSettings = { ...settings };
-  currentTheme = theme;
-  document.body.dataset.theme = theme;
-  document.body.classList.remove('font-modern','font-literary','font-soft','spacing-compact','decorations-off','texture-stars','texture-paper','texture-plain');
-  if (settings.font && settings.font !== 'classic') document.body.classList.add(`font-${settings.font}`);
-  if (settings.spacing === 'compact') document.body.classList.add('spacing-compact');
-  if (settings.decorations === 'off') document.body.classList.add('decorations-off');
-  if (settings.texture && settings.texture !== 'glow') document.body.classList.add(`texture-${settings.texture}`);
-  setThemeVars(settings);
-  settingsControls.forEach(id => { if ($(id)) $(id).value = ({bgColor:settings.bg,accentColor:settings.accent,textColor:settings.text,fontChoice:settings.font,iconChoice:settings.icons,textureChoice:settings.texture,spacingChoice:settings.spacing,decorationChoice:settings.decorations})[id] || $(id).value; });
-  document.querySelectorAll('[data-theme-choice]').forEach(card => card.classList.toggle('selected', card.dataset.themeChoice === theme));
-  const navIcons = document.querySelectorAll('.nav-item[data-page] span');
-  const chosenIcons = iconSets[settings.icons] || iconSets.ornate;
-  navIcons.forEach((icon,index) => { icon.textContent = chosenIcons[index] || defaultIcons[index] || '✦'; });
-  try { localStorage.setItem('studylune-theme-settings', JSON.stringify({theme,settings})); } catch(e) { console.warn('Theme settings could not be saved.',e); }
+function readControls() {
+  const base = themePresets[currentTheme] || themePresets['dark-academia'];
+  return {...base, gold:$('accentColor').value, bg:$('backgroundColor').value, text:$('textColor').value, font:$('fontChoice').value, sidebar:$('sidebarStyle').value, decorations:$('decorChoice').value, background:$('backgroundChoice').value};
 }
-function loadThemeSettings() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('studylune-theme-settings') || 'null');
-    if (saved?.settings) applySettings(saved.settings, saved.theme || 'dark');
-    customPresets = JSON.parse(localStorage.getItem('studylune-custom-presets') || '[]');
-  } catch(e) { console.warn('Could not load saved themes.',e); }
-  renderPresets();
+function refreshPresets() {
+  const select = $('presetList'); select.innerHTML = '';
+  if (!customPresets.length) { const option=document.createElement('option'); option.value=''; option.textContent='No custom presets yet'; select.append(option); return; }
+  customPresets.forEach((p,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=p.name;select.append(option);});
+  localStorage.setItem('studylune-custom-themes',JSON.stringify(customPresets));
 }
-function renderPresets() {
-  const host = $('presetList');
-  if (!host) return;
-  if (!customPresets.length) { host.innerHTML = '<p class="preset-empty">Your custom themes will appear here. Save a look you love to keep it.</p>'; return; }
-  host.innerHTML = customPresets.map((preset,index) => `<div class="preset-row"><div><strong>${escapeHTML(preset.name)}</strong><div class="preset-swatches" style="display:flex;gap:4px;margin-top:5px"><i style="width:15px;height:7px;border-radius:8px;background:${preset.settings.bg}"></i><i style="width:15px;height:7px;border-radius:8px;background:${preset.settings.accent}"></i><i style="width:15px;height:7px;border-radius:8px;background:${preset.settings.text}"></i></div></div><div class="preset-actions"><button data-preset-action="apply" data-index="${index}">Apply</button><button data-preset-action="rename" data-index="${index}">Rename</button><button data-preset-action="duplicate" data-index="${index}">Copy</button><button data-preset-action="delete" data-index="${index}">Delete</button></div></div>`).join('');
-}
-function escapeHTML(value) { return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
-function savePresets() { try { localStorage.setItem('studylune-custom-presets', JSON.stringify(customPresets)); } catch(e) { alert('Your browser could not save this preset.'); } }
-function getControlSettings() { return {bg:$('bgColor').value,accent:$('accentColor').value,text:$('textColor').value,font:$('fontChoice').value,icons:$('iconChoice').value,texture:$('textureChoice').value,spacing:$('spacingChoice').value,decorations:$('decorationChoice').value}; }
-
-document.querySelectorAll('[data-theme-choice]').forEach(card => card.addEventListener('click', () => {
-  const name = card.dataset.themeChoice;
-  applySettings({...themePresets[name],font:currentSettings.font,icons:currentSettings.icons,texture:currentSettings.texture,spacing:currentSettings.spacing,decorations:currentSettings.decorations}, name);
-}));
-settingsControls.forEach(id => { if ($(id)) $(id).addEventListener('input', () => applySettings(getControlSettings(), currentTheme)); });
-$('savePreset')?.addEventListener('click', () => {
-  const name = prompt('Give your theme a name:');
-  if (!name?.trim()) return;
-  customPresets.push({name:name.trim(),settings:getControlSettings()}); savePresets(); renderPresets();
-});
-$('presetList')?.addEventListener('click', event => {
-  const button = event.target.closest('[data-preset-action]'); if (!button) return;
-  const index = Number(button.dataset.index), preset = customPresets[index]; if (!preset) return;
-  const action = button.dataset.presetAction;
-  if (action === 'apply') applySettings(preset.settings, 'custom');
-  if (action === 'rename') { const name = prompt('Rename this preset:',preset.name); if (name?.trim()) { preset.name=name.trim(); savePresets(); renderPresets(); } }
-  if (action === 'duplicate') { const name = prompt('Name your copied preset:',`${preset.name} copy`); if (name?.trim()) { customPresets.push({name:name.trim(),settings:{...preset.settings}}); savePresets(); renderPresets(); } }
-  if (action === 'delete' && confirm(`Delete “${preset.name}”?`)) { customPresets.splice(index,1); savePresets(); renderPresets(); }
-});
-$('resetTheme')?.addEventListener('click', () => {
-  if (!confirm('Reset the appearance to Dark Academia defaults? Your saved custom presets will stay.')) return;
-  applySettings({...themePresets.dark,font:'classic',icons:'ornate',texture:'glow',spacing:'comfortable',decorations:'on'},'dark');
-});
-loadThemeSettings();
+function liveUpdate(){const p=readControls();applyTheme(currentTheme,p);}
+document.querySelectorAll('.theme-card').forEach(card=>card.addEventListener('click',()=>applyTheme(card.dataset.theme)));
+['accentColor','backgroundColor','textColor','fontChoice','sidebarStyle','decorChoice','backgroundChoice'].forEach(id=>$(id).addEventListener('input',liveUpdate));
+$('savePreset').addEventListener('click',()=>{const name=prompt('Name your theme preset:','My StudyLune Theme');if(!name||!name.trim())return;customPresets.push({name:name.trim(),settings:readControls()});refreshPresets();$('presetList').value=String(customPresets.length-1);alert('Your custom theme has been saved in this browser.');});
+$('applyPreset').addEventListener('click',()=>{const p=customPresets[Number($('presetList').value)];if(!p)return alert('Choose a saved preset first.');applyTheme('custom',p.settings);});
+$('renamePreset').addEventListener('click',()=>{const i=Number($('presetList').value);if(!customPresets[i])return alert('Choose a saved preset first.');const name=prompt('New preset name:',customPresets[i].name);if(name&&name.trim()){customPresets[i].name=name.trim();refreshPresets();$('presetList').value=String(i);}});
+$('duplicatePreset').addEventListener('click',()=>{const p=customPresets[Number($('presetList').value)];if(!p)return alert('Choose a saved preset first.');const name=prompt('Name the duplicated preset:',p.name+' copy');if(name&&name.trim()){customPresets.push({name:name.trim(),settings:{...p.settings}});refreshPresets();$('presetList').value=String(customPresets.length-1);}});
+$('deletePreset').addEventListener('click',()=>{const i=Number($('presetList').value);if(!customPresets[i])return alert('Choose a saved preset first.');if(confirm(`Delete “${customPresets[i].name}”?`)){customPresets.splice(i,1);refreshPresets();}});
+$('resetTheme').addEventListener('click',()=>{applyTheme('dark-academia');});
+refreshPresets();
+try { const saved=JSON.parse(localStorage.getItem('studylune-theme-settings')||'null'); if(saved?.preset) applyTheme(saved.name,saved.preset); else applyTheme('dark-academia'); } catch { applyTheme('dark-academia'); }
